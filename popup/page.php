@@ -1,21 +1,3 @@
-
-<?php
-
-require_once "connect.php";
-
-$requete = $pdo->prepare("
-    SELECT OBJET.titre, OBJET.descriptif,
-           OBJET.x, OBJET.y, IMAGE.chemin
-    FROM OBJET
-    INNER JOIN IMAGE
-    ON OBJET.idImage = IMAGE.idImage");
-
-$requete->execute();
-
-$resultat = $requete->fetchAll(PDO::FETCH_ASSOC);
-
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -39,6 +21,23 @@ $resultat = $requete->fetchAll(PDO::FETCH_ASSOC);
             </p>
 
         </div>
+
+        <?php
+
+            require_once "connect.php";
+
+            $requete = $pdo->prepare("
+                SELECT OBJET.titre, OBJET.descriptif,
+                    OBJET.x, OBJET.y, IMAGE.chemin
+                FROM OBJET
+                INNER JOIN IMAGE
+                ON OBJET.idImage = IMAGE.idImage");
+
+            $requete->execute();
+
+            $resultat = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        ?>
 
         <div class="objets">
 
