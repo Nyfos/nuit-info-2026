@@ -213,24 +213,28 @@ div.precedent div#feuille {
 <tr>
 <td id="pagegauche">
 <h2><?php echo echapper($pages[$gauche]["page_libelle"] ?? "") ?></h2>
+<a href="<?php echo echapper($pages[$gauche]["lien"] ?? "") ?>">
 <?php if (!empty($pages[$gauche]["chemin"])): ?>
-<p><img src="<?php echo echapper($pages[$gauche]["chemin"]) ?>" alt="" /></p>
+<img src="<?php echo echapper($pages[$gauche]["chemin"]) ?>" alt="" />
 <?php endif ?>
 <?php if (!empty($pages[$gauche]["lien"])): ?>
-<p><a href="<?php echo echapper($pages[$gauche]["lien"]) ?>">Accéder à la scène</a></p>
+<p>Accéder à la scène</p>
 <?php endif ?>
+</a>
 <?php if ($gauche > 1): ?>
 <p><a href="?page=<?php echo $gauche - 2 ?>&amp;sens=precedent">Page précédente</a></p>
 <?php endif ?>
 </td>
 <td id="pagedroite">
 <h2><?php echo echapper($pages[$droite]["page_libelle"] ?? "") ?></h2>
+<a href="<?php echo echapper($pages[$droite]["lien"] ?? "") ?>">
 <?php if (!empty($pages[$droite]["chemin"])): ?>
-<p><img src="<?php echo echapper($pages[$droite]["chemin"]) ?>" alt="" /></p>
+<img src="<?php echo echapper($pages[$droite]["chemin"]) ?>" alt="" />
 <?php endif ?>
 <?php if (!empty($pages[$droite]["lien"])): ?>
-<p><a href="<?php echo echapper($pages[$droite]["lien"]) ?>">Accéder à la scène</a></p>
+<p>Accéder à la scène</p>
 <?php endif ?>
+</a>
 <?php if ($droite < $dernier): ?>
 <p><a href="?page=<?php echo $gauche + 2 ?>&amp;sens=suivant">Page suivante</a></p>
 <?php endif ?>
@@ -243,7 +247,7 @@ div.precedent div#feuille {
 <div class="<?php echo $cotecache ?>">
 <h2><?php echo echapper($pages[$cache]["page_libelle"] ?? "") ?></h2>
 <?php if (!empty($pages[$cache]["chemin"])): ?>
-<p><img src="<?php echo echapper($pages[$cache]["chemin"]) ?>" alt="" /></p>
+<img src="<?php echo echapper($pages[$cache]["chemin"]) ?>" alt="" />
 <?php endif ?>
 <?php if (!empty($pages[$cache]["lien"])): ?>
 <p><a href="<?php echo echapper($pages[$cache]["lien"]) ?>">Accéder à la scène</a></p>
@@ -254,7 +258,7 @@ div.precedent div#feuille {
 <div class="<?php echo $coterecto ?>">
 <h2><?php echo echapper($pages[$recto]["page_libelle"] ?? "") ?></h2>
 <?php if (!empty($pages[$recto]["chemin"])): ?>
-<p><img src="<?php echo echapper($pages[$recto]["chemin"]) ?>" alt="" /></p>
+<img src="<?php echo echapper($pages[$recto]["chemin"]) ?>" alt="" />
 <?php endif ?>
 <?php if (!empty($pages[$recto]["lien"])): ?>
 <p><a href="<?php echo echapper($pages[$recto]["lien"]) ?>">Accéder à la scène</a></p>
@@ -263,7 +267,7 @@ div.precedent div#feuille {
 <div class="<?php echo $cotecache ?> verso">
 <h2><?php echo echapper($pages[$verso]["page_libelle"] ?? "") ?></h2>
 <?php if (!empty($pages[$verso]["chemin"])): ?>
-<p><img src="<?php echo echapper($pages[$verso]["chemin"]) ?>" alt="" /></p>
+<img src="<?php echo echapper($pages[$verso]["chemin"]) ?>" alt="" />
 <?php endif ?>
 <?php if (!empty($pages[$verso]["lien"])): ?>
 <p><a href="<?php echo echapper($pages[$verso]["lien"]) ?>">Accéder à la scène</a></p>
