@@ -28,8 +28,10 @@ else
     $sens = "";
 }
 
-$sql1 ="SELECT page_numseq, page_libelle
+$sql1 ="SELECT page_numseq, page_libelle, page_corps, IMAGE.chemin as chemin, lien
         FROM PAGE
+        LEFT JOIN IMAGE
+        ON PAGE.idImage = IMAGE.idImage
         WHERE page_numseq BETWEEN ? - 2 AND ? + 3";
 
 $sql2 ="SELECT MAX(page_numseq)
@@ -43,7 +45,7 @@ try
 {
     $requete = $pdo -> prepare($sql1);
     $requete -> execute([$gauche, $gauche]);
-    $titres = $requete -> fetchAll(PDO::FETCH_KEY_PAIR);
+    $titres = $requete -> fetchAll();
 
     $requete = $pdo -> prepare($sql2);
     $requete -> execute();
@@ -82,6 +84,10 @@ body {
 
 h2 {
     margin-top: 0;
+}
+
+img {
+    width: 100%;
 }
 
 div#reliure {
@@ -206,15 +212,15 @@ div.precedent div#feuille {
 <table width="100%" border="1" id="livre">
 <tr>
 <td id="pagegauche">
-<h2><?php echo echapper($titres[$gauche] ?? "") ?></h2>
-<p><?php echo $gauche ?></p>
+<h2><?php echo echapper($titres[$gauche]["page_libelle"] ?? "") ?></h2>
+<a href="<?php echo $titres[$gauche]["lien"] ?>"><img src="<?php echo $titres[$gauche]["chemin"] ?>"/><p>Accéder à la scène</p></a>
 <?php if ($gauche > 1): ?>
 <p><a href="?page=<?php echo $gauche - 2 ?>&amp;sens=precedent">Page précédente</a></p>
 <?php endif ?>
 </td>
 <td id="pagedroite">
-<h2><?php echo echapper($titres[$droite] ?? "") ?></h2>
-<p><?php echo $droite ?></p>
+<h2><?php echo echapper($titres[$droite]["page_libelle"] ?? "") ?></h2>
+<a href="<?php echo $titres[$droite]["lien"] ?>"><img src="<?php echo $titres[$droite]["chemin"] ?>" href="<?php echo $titres[$droite]["lien"] ?>"/><p>Accéder à la scène</p></a>
 <?php if ($droite < $dernier): ?>
 <p><a href="?page=<?php echo $gauche + 2 ?>&amp;sens=suivant">Page suivante</a></p>
 <?php endif ?>
@@ -225,18 +231,18 @@ div.precedent div#feuille {
 <?php if ($sens != ""): ?>
 <div id="cache">
 <div class="<?php echo $cotecache ?>">
-<h2><?php echo echapper($titres[$cache] ?? "") ?></h2>
-<p><?php echo $cache ?></p>
+<h2><?php echo echapper($titres[$cache]["page_libelle"] ?? "") ?></h2>
+<img src="<?php echo $titres[$cache]["chemin"] ?>"/>
 </div>
 </div>
 <div id="feuille">
 <div class="<?php echo $coterecto ?>">
-<h2><?php echo echapper($titres[$recto] ?? "") ?></h2>
-<p><?php echo $recto ?></p>
+<h2><?php echo echapper($titres[$recto]["page_libelle"] ?? "") ?></h2>
+<img src="<?php echo $titres[$recto]["chemin"] ?>"/>
 </div>
 <div class="<?php echo $cotecache ?> verso">
-<h2><?php echo echapper($titres[$verso] ?? "") ?></h2>
-<p><?php echo $verso ?></p>
+<h2><?php echo echapper($titres[$verso]["page_libelle"] ?? "") ?></h2>
+<img src="<?php echo $titres[$verso]["chemin"] ?>"/>
 </div>
 </div>
 <?php endif ?>
