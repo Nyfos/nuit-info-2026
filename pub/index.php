@@ -77,7 +77,7 @@ html {
 body {
     font-family: sans-serif;
     padding: 1em;
-    background: darkblue;
+    background: #0C0F20;
 }
 
 h2 {
