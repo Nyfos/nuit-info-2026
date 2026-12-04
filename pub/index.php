@@ -62,7 +62,7 @@ function echapper($texte)
 }
 
 ?>
-<?xml version="1.0" encoding="UTF-8"?>
+<?php echo '<?xml version="1.0" encoding="UTF-8"?>'?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
 <head>
@@ -70,9 +70,14 @@ function echapper($texte)
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Livre</title>
 <style>
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     font-family: sans-serif;
     padding: 1em;
+    background: darkblue;
 }
 
 h2 {
